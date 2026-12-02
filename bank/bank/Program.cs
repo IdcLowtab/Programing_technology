@@ -1,5 +1,5 @@
-﻿using GuessNumberGame.Interfaces;
-using GuessNumberGame;
+﻿using GuessNumberGame;
+using GuessNumberGame.Interfaces;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
