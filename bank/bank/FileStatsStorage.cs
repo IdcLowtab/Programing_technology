@@ -1,8 +1,9 @@
 ﻿using System.Text.Json;
+using GuessNumberGame.Interfaces;
 
 namespace GuessNumberGame;
 
-public class FileStatsStorage
+public class FileStatsStorage : IStatsStorage
 {
     private readonly string _filePath;
 
@@ -25,7 +26,15 @@ public class FileStatsStorage
         if (!File.Exists(_filePath))
             return new List<GameStatRecord>();
 
-        string json = File.ReadAllText(_filePath);
-        return JsonSerializer.Deserialize<List<GameStatRecord>>(json) ?? new List<GameStatRecord>();
+        try
+        {
+            string json = File.ReadAllText(_filePath);
+            return JsonSerializer.Deserialize<List<GameStatRecord>>(json) ?? new List<GameStatRecord>();
+        }
+        catch
+        {
+            // Если файл статистики случайно повредился, не падаем с ошибкой
+            return new List<GameStatRecord>();
+        }
     }
 }
